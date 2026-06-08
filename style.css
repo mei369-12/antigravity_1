@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+:root {
+  --bg: #F9FBF7;
+  --primary: #4A7C59;
+  --accent: #D4E6C3;
+  --text: #2C2C2C;
+  --white: #FFFFFF;
+  --muted: #57674B;
+  --surface: #EAECE6;
+
+  --font: 'Poppins', sans-serif;
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #396345;
+}
+
+/* ─── SPA Page Views ─────────────────────────────────────────────────────── */
+/* All views hidden by default; JS sets display:block + opacity transition */
+.page-view {
+  display: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.38s ease-out, transform 0.38s ease-out;
+}
+
+/* The currently active view */
+.page-view.active-page {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Loading Screen ─────────────────────────────────────────────────────── */
+.loader-container {
+  position: fixed;
+  inset: 0;
+  background: var(--primary);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.6s var(--ease-smooth), visibility 0.6s;
+}
+
+.loader-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Canvas / Hero Animation Section ───────────────────────────────────── */
+.animation-section {
+  width: 100%;
+  height: 350vh;
+  position: relative;
+  background: var(--bg);
+}
+
+.canvas-sticky-wrapper {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 5;
+}
+
+#animation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 90%;
+  max-width: 820px;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+}
+
+/* ─── Scroll Fade-In ─────────────────────────────────────────────────────── */
+.scroll-fade-in {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth);
+}
+
+.scroll-fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Card / Button Interactions ─────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(74, 124, 89, 0.10);
+}
+
+.btn-hover-effect {
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.btn-hover-effect:hover {
+  filter: brightness(0.94);
+  transform: scale(1.02);
+}
+
+.btn-hover-effect:active {
+  transform: scale(0.97);
+}
+
+/* ─── Image Zoom on Hover ────────────────────────────────────────────────── */
+.image-zoom-container {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.image-zoom-container img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-smooth);
+}
+
+.image-zoom-container:hover img {
+  transform: scale(1.06);
+}
+
+/* ─── Masonry Gallery ────────────────────────────────────────────────────── */
+.masonry-grid {
+  columns: 1;
+  column-gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    columns: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+}
+
+.masonry-item .image-zoom-container {
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(74, 124, 89, 0.05);
+}
+
+/* ─── Nav link active underline ──────────────────────────────────────────── */
+.nav-link.active-nav {
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 2px;
+}
+
+/* ─── Mobile menu drawer ─────────────────────────────────────────────────── */
+#mobile-menu {
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Form inputs ────────────────────────────────────────────────────────── */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.12);
+}
+
+/* ─── Menu card animation on filter ─────────────────────────────────────── */
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-item-card {
+  transition: transform 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth);
+}
+
+/* ─── Spinner for form submit button ─────────────────────────────────────── */
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: btn-spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* ─── Responsive Breakpoints ─────────────────────────────────────────────── */
+
+/* Mobile: 375px */
+@media (max-width: 480px) {
+  .hero-overlay h1 {
+    font-size: 2rem !important;
+    line-height: 1.2;
+  }
+
+  .hero-overlay p {
+    font-size: 0.85rem !important;
+  }
+
+  /* Prevent text overflow on small screens */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Tablet: 768px */
+@media (max-width: 768px) {
+
+  /* Stack form rows */
+  .grid.sm\:grid-cols-2,
+  .grid.sm\:grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Full-width reserve button on mobile */
+  .sm\:w-auto {
+    width: 100% !important;
+  }
+}
+
+/* Laptop: 1440px — no extra changes needed, Tailwind handles it */

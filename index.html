@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Experience the exquisite Matcha & Co  Premium Cafe. Fine specialty coffee, ceremonial matcha, and minimalist serene atmosphere.">
+  <title>Matcha & Co - Crafted Cafe Experience</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;700&family=Inter:wght@300;400;500;600
+&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tailwind Configuration for Theme Customization -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#F9FBF7",
+            primary: "#4A7C59",
+            "primary-container": "#4A7C59",
+            "on-primary-container": "#FFFFFF",
+            "secondary-container": "#D4E6C3",
+            "on-secondary-container": "#4A7C59",
+            "on-surface": "#2C2C2C",
+            "on-surface-variant": "#4A4A4A",
+            "surface": "#F9FBF7",
+            "surface-container": "#EAECE6",
+            "surface-container-low": "#F2F4EE",
+            "surface-container-lowest": "#FFFFFF",
+            "outline": "#717971",
+            "outline-variant": "#c1c9bf"
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "2xl": "1.5rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xs": "4px",
+            "sm": "12px",
+            "md": "24px",
+            "lg": "48px",
+            "xl": "80px",
+            "gutter": "24px",
+            "container-max": "1200px"
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-background text-on-surface antialiased flex flex-col min-h-screen font-sans">
+
+  <!-- Loading Screen Overlay -->
+  <div id="loader" class="loader-container">
+    <div class="text-center w-[90%] max-w-[450px]">
+      <div class="loader-spinner"></div>
+      <h1 class="font-bold text-3xl tracking-widest mb-2 text-white">Matcha & Co </h1>
+      <p class="text-xs uppercase tracking-wider text-secondary-container mb-6">Crafting Coffee & Matcha Rituals</p>
+      <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden mb-2">
+        <div id="loader-progress" class="h-full bg-secondary-container transition-all duration-100" style="width: 0%">
+        </div>
+      </div>
+      <div id="loader-percentage" class="text-sm font-semibold text-secondary-container">0%</div>
+    </div>
+  </div>
+
+  <!-- Unified Navigation Bar -->
+  <header class="bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-surface-container/50">
+    <div class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+      <!-- Logo -->
+      <a class="font-bold text-xl md:text-2xl text-primary hover:opacity-85 transition-opacity" href="#home"
+        id="nav-logo">
+        Matcha & Co <span
+          class="text-xs font-light text-primary/80 block md:inline md:ml-1 md:align-middle uppercase tracking-widest">Lahore</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex gap-md items-center">
+        <a class="nav-link text-sm font-medium transition-colors hover:text-primary" href="#home"
+          id="link-home">Home</a>
+        <a class="nav-link text-sm font-medium transition-colors hover:text-primary" href="#menu"
+          id="link-menu">Menu</a>
+        <a class="nav-link text-sm font-medium transition-colors hover:text-primary" href="#about"
+          id="link-about">About</a>
+        <a class="nav-link text-sm font-medium transition-colors hover:text-primary" href="#gallery"
+          id="link-gallery">Gallery</a>
+        <a class="nav-link text-sm font-medium transition-colors hover:text-primary" href="#contact"
+          id="link-contact">Contact</a>
+      </nav>
+
+      <!-- Right Side CTA & Toggle -->
+      <div class="flex items-center gap-sm">
+        <a class="hidden md:inline-block bg-primary text-white text-xs font-semibold px-6 py-2.5 rounded-full hover:bg-opacity-90 transition-all active:scale-95 shadow-sm"
+          href="#reservations" id="btn-reserve-nav">
+          Reservations
+        </a>
+        <!-- Hamburger Button -->
+        <button class="md:hidden text-primary p-2 focus:outline-none" id="mobile-menu-toggle"
+          aria-label="Toggle Navigation Menu">
+          <span class="material-symbols-outlined text-2xl select-none" id="hamburger-icon">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer (Hidden by default) -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-40 bg-background/95 backdrop-blur-lg flex flex-col justify-center items-center gap-6 opacity-0 pointer-events-none transition-all duration-300 md:hidden">
+    <a class="mobile-nav-link text-2xl font-semibold text-on-surface hover:text-primary transition-colors"
+      href="#home">Home</a>
+    <a class="mobile-nav-link text-2xl font-semibold text-on-surface hover:text-primary transition-colors"
+      href="#menu">Menu</a>
+    <a class="mobile-nav-link text-2xl font-semibold text-on-surface hover:text-primary transition-colors"
+      href="#about">About</a>
+    <a class="mobile-nav-link text-2xl font-semibold text-on-surface hover:text-primary transition-colors"
+      href="#gallery">Gallery</a>
+    <a class="mobile-nav-link text-2xl font-semibold text-on-surface hover:text-primary transition-colors"
+      href="#contact">Contact</a>
+    <a class="mobile-nav-link bg-primary text-white text-sm font-semibold px-8 py-3 rounded-full hover:bg-opacity-95 active:scale-95 transition-all mt-4"
+      href="#reservations">Reservations</a>
+  </div>
+
+  <!-- Main Website Wrapper -->
+  <main class="flex-grow">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="view-home" class="page-view active-page">
+      <!-- Pinned Scroll Animation Section -->
+      <section class="animation-section" id="scroll-animation-container">
+        <div class="canvas-sticky-wrapper">
+          <canvas id="animation-canvas"></canvas>
+          <div class="hero-overlay" id="hero-content">
+            <span class="text-primary text-xs uppercase tracking-[0.3em] font-semibold block mb-4">Premium Matcha
+              Collection</span>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight">A Symphony of
+              Swirls</h1>
+            <p class="text-base md:text-lg text-white max-w-[600px] mx-auto mb-10 leading-relaxed font-light">
+              Scroll down to experience the velvety matcha swirl. A beautiful harmony of Uji matcha and organic milk.
+            </p>
+            <div class="scroll-prompt animate-bounce inline-flex flex-col items-center gap-2" id="scroll-prompt-btn">
+              <span class="text-xs tracking-wider text-primary/80 uppercase font-semibold">Scroll to begin</span>
+              <svg class="w-6 h-6 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M12 16L6 10H18L12 16Z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Servings Bento Section -->
+      <section class="w-full max-w-container-max mx-auto px-gutter py-xl">
+        <div class="text-center mb-16 scroll-fade-in">
+          <h2 class="text-3xl md:text-4xl font-bold text-primary mb-3">Popular Servings</h2>
+          <p class="text-sm text-on-surface-variant max-w-md mx-auto">Curated favorites crafted to perfection by our
+            expert baristas.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover-lift flex flex-col scroll-fade-in">
+            <div class="h-52 w-full image-zoom-container relative">
+              <img alt="Matcha Latte" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOeGixeGSWBHv2WuhGiqe3HtbkpypNPuvyt3ktBBdWkvbfeJHgUSxoUZ9j0peK4lVYlkdGYW_fhDXDZ1rz0lLCrVgNEgECWlMnnVKvK0lyBj1noLK3hNyMrKoCEezHl9yT4FdraoAHKoQbk9sTklrPj6T82VtSeAuY2yAN6-QdOep4fE0HQNGSg6jopTCqggEhnI4X0_vnGskJVDnJRmy_yBPX1vK8Cj2K12h0xSwI3LFWgbhmhLe9rWExvjIBjBnYLkGgeeYMdNs">
+              <span
+                class="absolute top-4 right-4 bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full">Vegan
+                Options</span>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-lg text-on-surface">Matcha Latte</h3>
+                  <span class="text-sm font-semibold text-primary">Rs 450</span>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Ceremonial grade matcha whisked to velvety
+                  perfection with creamy oat milk.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover-lift flex flex-col scroll-fade-in">
+            <div class="h-52 w-full image-zoom-container relative">
+              <img alt="Cappuccino" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI6Oa5pxO6iNLVVrHVkAnpM-mxErp1qJMmgL4EDe9gsS9dDtsgh5AKIEHajfmJIavwCqXKTRrz_HgNXBzkJU2FcJsHRSKwdwe0YTPxxpy5t0bZR2DTgu5ly_vofBo2-G9nsBOMtX-5NXlr3yuTzx4j9-V5DYAk-0_JvaGAf4PTFEDRJZrncLYRY_UlYrPOD-owID3Ffdu8z5xRtFRpbIfc9ukawV4CZWjOPgKPBSpHG8TMUeABJROKoxRjf3x5UCUl9Xg4O7N1Cdw">
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-lg text-on-surface">Cappuccino</h3>
+                  <span class="text-sm font-semibold text-primary">Rs 380</span>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Rich double shot espresso topped with deeply
+                  textured warm milk foam.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover-lift flex flex-col scroll-fade-in">
+            <div class="h-52 w-full image-zoom-container relative">
+              <img alt="Cold Brew" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1QA4Zv4losTYaJE-HQ4GFzqutsV-BXpyFajGmB1AYrWtw9C4Z-xrBjLYDnVtMrAfD-reJ23bda0kUwrt52NzKiYB_QtFvBlE206A65zuxOy3kiHaqvNr6AETPt-6oMk69lVewCBWOXevUUVbkmvVHjf72l1j7ugptlcJ4EwSoMVGJ65CI3cL8pw4JAjFQ69NoJa_3pmXi4hv_2a54LjYM89g2AZjtK3GwygOCv-Ju7rvzYjmBCv-qCoB8AioUi8HJcYYVqVtDnuE">
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-lg text-on-surface">Cold Brew</h3>
+                  <span class="text-sm font-semibold text-primary">Rs 420</span>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Slow-steeped for 18 hours, presenting a
+                  clean, bold, and refreshing profile.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-surface-container-lowest rounded-2xl overflow-hidden hover-lift flex flex-col scroll-fade-in">
+            <div class="h-52 w-full image-zoom-container relative">
+              <img alt="Caramel Macchiato" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuChjCVwahII1e_RavEVHH4eq4sLxH9hYtbXMBkLb882FeMs602JRtUqQw8eydP3CUTK62SnRLsGbb6IZzUOwgeJaY9NHOmmhPHczdFI1qnWZ_wVMEdYvUJ1yXVa9ea4KUHpDQX9lVA-Hn34VetmJJnFDozNUMSfM4g9ClzkKj9eJyjcEvPO_IkYiEMDEyIkjhEDAbaPvBdAcoYgJAS8RfRKw0MHefnrJqI9l0T0RlgtCmcZc-gc9AwcnDY_ac3dKblwZVWxMls2r4w">
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-lg text-on-surface">Caramel Macchiato</h3>
+                  <span class="text-sm font-semibold text-primary">Rs 490</span>
+                </div>
+                <p class="text-xs text-on-surface-variant leading-relaxed">Steamed milk layered with sweet vanilla
+                  syrup, espresso, and golden caramel drizzle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-12 scroll-fade-in">
+          <a href="#menu"
+            class="inline-block bg-primary text-white font-semibold text-xs px-8 py-3 rounded-full hover:bg-opacity-95 btn-hover-effect shadow-sm">
+            View Complete Menu
+          </a>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="bg-surface-container-low py-xl px-gutter">
+        <div class="max-w-container-max mx-auto">
+          <div class="text-center mb-16 scroll-fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold text-primary">Community Voices</h2>
+            <p class="text-xs text-on-surface-variant uppercase tracking-widest mt-2">Love from our regular guests</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Testimonial 1 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0_10px_30px_rgba(74,124,89,0.02)] flex flex-col justify-between hover-lift scroll-fade-in">
+              <div>
+                <div class="flex text-primary mb-4">
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="text-sm text-on-surface/90 italic mb-6 font-light leading-relaxed">"The matcha here is
+                  absolutely unmatched in Lahore. It has become my serene morning workspace oasis."</p>
+              </div>
+              <p class="text-xs text-primary font-bold uppercase tracking-wider">— Zara H.</p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0_10px_30px_rgba(74,124,89,0.02)] flex flex-col justify-between hover-lift scroll-fade-in">
+              <div>
+                <div class="flex text-primary mb-4">
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="text-sm text-on-surface/90 italic mb-6 font-light leading-relaxed">"Perfect environment for
+                  remote work. The organic ambient lighting, fast wifi, and premium cold brew are my go-to combo."</p>
+              </div>
+              <p class="text-xs text-primary font-bold uppercase tracking-wider">— Ali R.</p>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div
+              class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0_10px_30px_rgba(74,124,89,0.02)] flex flex-col justify-between hover-lift scroll-fade-in">
+              <div>
+                <div class="flex text-primary mb-4">
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+                </div>
+                <p class="text-sm text-on-surface/90 italic mb-6 font-light leading-relaxed">"Love the minimalist
+                  interior and plant aesthetics. The Caramel Macchiato is a delicious, refined treat after a long day."
+                </p>
+              </div>
+              <p class="text-xs text-primary font-bold uppercase tracking-wider">— Fatima S.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instagram Grid Section -->
+      <section class="w-full max-w-container-max mx-auto px-gutter py-xl">
+        <div class="flex justify-between items-end mb-10 scroll-fade-in">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-primary">@beanandbrew</h2>
+            <p class="text-xs text-on-surface-variant mt-1">Follow our daily ritual stories</p>
+          </div>
+          <a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="https://instagram.com"
+            target="_blank" rel="noopener">
+            View All <span class="material-symbols-outlined text-xs">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Fresh Coffee Beans" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOiQ8Tz_sg6CwhBLbY3tV979NKt1oy1A10B5DxTfX_H40YPkZEmFeATz3VsIVy0c-sAMQKCNJazZD3Kb_yDvhEnEuOK_5CRH38ojBGvXNSnozxEJJw5y7bcDX8ioM6U2jB8Pj6_rye7ea_hJi2oQ9WhjUa9gVbZVPhvXUiD7ppD1FF15JaQgwgrAPUixYBom49yA52rZZsLBeORVTkQMkB1IMyCnljJehFyq8-MwrJydfIDRQ-THbnlJt69VZm6D0Hf87riyYBnXE">
+          </div>
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Barista Pour Over" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqcPU3EPUUpN7ZKnT0HXmY7IBlXX-CSK5wPcRgoHqUqGgwh_5pqOi4ej0SrMMW0FFi1vk2qErXpIe65YNTluALBjKXWoQMK-QGf1XE2KvLAmNA7MDkg9UO-9dw8WdS9nfB-EsQ-iM83WXFtMR1GZvKOtjL6JHxKSxHHqoIikn5JM1OcwHgPaL3z4eQVqKlYqWAj4Q0c_tbouFcpcjrDhR-vCDsEK91ory4hKIHS2jL_oMvvY6hSE4jgWMQnMzP0Fj5yz7bXlcIRLQ">
+          </div>
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Cafe Aesthetic Interior" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhWECwUJB7lZE9za5EdQkn2C9HcvTz8cFBvnWHx00RTf0A_3dabwxwBkqhlM-gEAInGkKNq1kjicxrE6QqlB0E9QKyz_0pMavulPFFqMxPVAK5D-nfi-rIW3j2VZoYadl-ZhQqRzItytB1KM7je2lZVaBvu2-hWkUIFNcyZJqdZkUaOQ7MV3BfCo1oj_RSmho0BYx1EKjNtbaZC1slOW-baP51ueMQ_cMPgDnaMaghAhMKsSG_8oEKzv9g_LzCXa06uk-Xo9OXUAg">
+          </div>
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Matcha Whisk Preparation" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNZsvxHTbYwR7O1Kw0sIRTHGZOZd9WM1wbS4cJ-36WMgleit_3P1nWseaHl2t8Api2mXmTag0Mhv0DORH7_-cQ6Fb5oIWsVUu000AP_eNysfJ_VIi2HY73eqaiepZziFz_0qm_cszleZaJC1XVbnRthpMAdk7LuXg0t2YsGqiBtOU0uoSCCAEsY0zaLnLaKbEuUOHv0H9W4T2zZ8BuCrWY86wndSlwmnulkdxuuWvfaNJ3UnAMtkVgColLfN_evuVK2D17LMCiA6g">
+          </div>
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Ribbed Latte Art Cup" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuPYXKi0h-MYP0tHmuZkWFNm2Ymslte2ShRCrDWUSy6XCBC01QMdxkM1ZdwCHjQldyTnDrG6qScbsOElZPpH2Kbff2TSmKncXhYP7fhlxnI64IR-zfkYOP8vNoYRhBqQlwIThsMr0zOqdbvoE3wCgAU_4iMgfNi_qOer4crEW9NdZOLtIEk9zCyoMY4PAnkyz6HrAqzjNLeKkPLJVzZo5W2CE-ShWrf79h7o7xtc0BRe2gCxAYcngzdx2SP4BbjCe6ZwYx5FJ56UM">
+          </div>
+          <div class="aspect-square rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Cascading Iced Latte Swirl" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvR0HPg50Y_T_iBWJJkHRL_i0v1XezTE-82bCnQ94-0psJQH0c1u_d6-V8K8B0Pw1Ugf_phF2HUNrarSp5m44B5xskLyFGAn8IXV0HfBfPQGvEs1TcQmBZK77Wcp7y-398yTf6OjMfqTeS14_Emc6yAZ7IbnhHiQWLZbbk6et-E7rXWzela3V7NspVxGlS-mxe0YTTuWzf6r8NothDzTgOfmEjSr3yL-wVsH91PaIKqgMcQYkPV35N53ZJkcgcG0-OOQQMrjpQ3QM">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== MENU VIEW ==================== -->
+    <div id="view-menu" class="page-view">
+      <!-- Header -->
+      <section class="max-w-container-max mx-auto px-gutter py-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-primary mb-3">Our Menu</h1>
+        <p class="text-sm md:text-base text-on-surface-variant max-w-xl mx-auto font-light leading-relaxed">
+          Explore our carefully curated selection of single-origin coffee, artisanal stone-ground matcha, and
+          fresh-baked snacks, designed to offer moments of quiet luxury.
+        </p>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="max-w-container-max mx-auto px-gutter mb-12 flex flex-col items-center">
+        <!-- Category Chips -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8" id="menu-category-chips">
+          <button
+            class="bg-primary text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:opacity-90 active:scale-95 transition-all"
+            data-category="all">All</button>
+          <button
+            class="bg-secondary-container text-primary text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all active:scale-95"
+            data-category="hot-coffee">Hot Coffee</button>
+          <button
+            class="bg-secondary-container text-primary text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all active:scale-95"
+            data-category="cold-coffee">Cold Coffee</button>
+          <button
+            class="bg-secondary-container text-primary text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all active:scale-95"
+            data-category="matcha">Matcha</button>
+          <button
+            class="bg-secondary-container text-primary text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all active:scale-95"
+            data-category="snacks">Snacks</button>
+          <button
+            class="bg-secondary-container text-primary text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all active:scale-95"
+            data-category="seasonal-specials">Seasonal Specials</button>
+          <button
+            class="bg-secondary-container text-primary text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-primary hover:text-white transition-all active:scale-95"
+            data-category="juices">Juices</button>
+        </div>
+        <!-- Search Bar -->
+        <div class="relative w-full max-w-md">
+          <span
+            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline/70 text-xl">search</span>
+          <input
+            class="w-full bg-surface-container-lowest border border-secondary-container/60 rounded-full pl-12 pr-6 py-3 focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none text-sm text-on-surface shadow-sm"
+            id="menu-search-input" placeholder="Search our menu items..." type="text">
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <section class="max-w-container-max mx-auto px-gutter pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-items-grid">
+          <!-- Item 1: Espresso -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="hot-coffee">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Espresso" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvz7TrXRwBGd0N6pjMPut-rtA3Poaz5_lBLxjyyCP5g38RSZQyv2Ptnp0c-MguQSmvH4TOGHlhFOyg-PlenqtCL4Fkex_LSeiP_p7e_CoMD_4QYHlUnupevjqghgeE6uoftvw6RBMVEzEzH3KXnQwPXd9XiIFJA4hKzOAsTUhQKsyFbahmV5xhKUkrnWtwZvAAup3ckmLglkL8zX9EbnVow9OhvJR7yplZtvqTsHv__z4kmAhyemKHVqZu8JkPO9W467L8WVuPj_g">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Espresso</h3>
+                <span class="text-sm font-semibold text-primary">Rs 280</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Hot
+                Coffee</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Pure espresso shot featuring notes of dark
+                chocolate and citrus crema.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Espresso">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2: Americano -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="hot-coffee">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Americano" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmSIcENo1hEVv86HEU9YvGdAxfKe0zhMsTy47ZWkRdW_vRBlZEKWb1FMT1lSOeKF4DAVVfcbovsmTw6IzZ9yAjh0xXlY77jDRexo2T1dRDGV3o_R72t-ELkcMw9gNGrb2uu-tpRumv-pgdiP0NB06-v-G3sAWM-Ri8vy1qVSbDmczJ98ndBN_CEubHKGNRsy-Zeck0w-mQnrpKEm9cXNjRcD7b9DqwNyNUp5Th_SvnJnMCmaPYDqYedXbSKRXL25oWR_VRryEm6Q0">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Americano</h3>
+                <span class="text-sm font-semibold text-primary">Rs 320</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Hot
+                Coffee</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Espresso shot diluted with hot water,
+                presenting a smooth and clean finish.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Americano">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3: Iced Latte -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="cold-coffee">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Iced Latte" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjEfOt7IznINzwdJBWgc-7V0AaPT8YoeD5KgUpDP7aMiVszZZqR3h-J6YQedZscqjDE9VfzbHYZfX-7At0A8m287HKbFfaYg8G5CJaRNg_ff_5uZHwtbjGWlCiKh5WYJtHBPUDy2FuFp_E4sQjGmgSJzLeVW5Z7ojxdin3N09SrOos1KwfTMIDb4CGaJQ_yw-eP34miggPZlzAwjFu0SOHRu1G7Uesk5NnjAa_GHVqBWsZk5hWM5tDg1t516xu9Ol55o_OR081yek">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Iced Latte</h3>
+                <span class="text-sm font-semibold text-primary">Rs 420</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Cold
+                Coffee</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Chilled milk poured over ice, topped with
+                a bold shot of espresso.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Iced Latte">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4: Matcha Latte -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="matcha">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Matcha Latte" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJwrUckxjGehB5vs4oDVSVzGJ9qEXgHCpkDu8p238glnznP5O1_WIVW5Z9H5R01JUhhKxB0xySVmFoLqUiwtZQQ05GoiN1--w-uFWYj9i560moMq3qA8YLIt059hK3MlrVEM6iHHc472sgY16PG3jDqKvr94PCaDiwH7IhD0Nwfq8sRp5_CY3TGXJnE2WY8cymsfwwBhtbkuJo6lEAyrN0K84jYMyFsim7ReHOfRXoTg5XA8EZiYFKiPGTgjlpmcozT5s4CaKgZqE">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Matcha Latte</h3>
+                <span class="text-sm font-semibold text-primary">Rs 450</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Matcha</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Stone-ground Uji matcha whisked with
+                organic steamed milk of your choice.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Matcha Latte">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 5: Croissant -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="snacks">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Butter Croissant" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAElxUGTJc-E360lgIi5d-jM4-ZUIV9ctIIenkcb6s1syU097YNnLu2v8TzqKYo8z3KK8GJpp0g4eZHGCk8-If8bmfYjXY53s4J9FuEjohrbefX1-Qzz8FdSKXLabdo61Rml4oRXsMSoYY4i0_vINolxX_yq-h5xEdWASyfE9sfSQWc3sczcisgITSHoeQ2NlHd0le8K998cGJdvtBAq511_9sDRtgVwokRptVppiUcDtqXWB3kzWXX7tQHvugkY5Y5bVA_JWQcjm0">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Croissant</h3>
+                <span class="text-sm font-semibold text-primary">Rs 280</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Snacks</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Warm, flaky, buttery French pastry baked
+                fresh daily in-house.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Croissant">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 6: Pumpkin Spice Latte -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="seasonal-specials">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Pumpkin Spice Latte" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtf6875Xp_g8PS-aYsMZ-LNzktRv2raKOas5WU50zoYV3zngfyHzSaQb50EeWkRzLefgErRYnIRPeaKhbVxW9YcLQY_zKwp1rPVfb0SV8FQZDVW_y7sCHBhDeDLIl6Iu0ZfzFRirG8xB9kwVs1GjSSCD2khFUEywPYv6ggqzdsCowwISidl-YZ6wFPrkYH3oLHnGQvm0MBmOBpGMa6fec7Kf20GXTKgBfGHCoHHS9Lrgyo1YfdPnifPlyzak1L45eqPHqmLK5nI0A">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Pumpkin Spice Latte</h3>
+                <span class="text-sm font-semibold text-primary">Rs 520</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Seasonal
+                Specials</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Autumn special latte infused with sweet
+                pumpkin spice and real nutmeg.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Pumpkin Spice Latte">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 7: Mango Juice -->
+          <article
+            class="menu-item-card bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover-lift flex flex-col"
+            data-category="juices">
+            <div class="w-full h-56 image-zoom-container relative bg-surface-container">
+              <img alt="Fresh Mango Juice" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYVE2Axi8HrLeiWCAA6d5Zn6YIOFB2sr4isUr99pvTQLXA6lkcnGqE4R_85zTwBCAYJiT9g_S1Wpu-49t8CxImL2W6HqlfTg7CtTF4umeJOTWWWb2GSOsJhmbc68kyOH6QXnT8tF7t_hPbo9rP1WHfLbznCaowmj-VKB0b1aswaoLsxXiVpP4E2WPgkCyk40CagvDq0JQdP1bYwJrr0yIhTK7FRDB6L0JTS0Gw7Nzmti2cteUS9FWEw2d-EOpTqgCZ2ekUGT2F4TI">
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-bold text-lg text-on-surface item-name">Mango Juice</h3>
+                <span class="text-sm font-semibold text-primary">Rs 320</span>
+              </div>
+              <span
+                class="inline-block bg-secondary-container text-primary text-[10px] uppercase font-bold tracking-wider px-3 py-1 rounded-full self-start mb-4">Juices</span>
+              <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Freshly squeezed mango pulp served chilled
+                over crushed ice cubes.</p>
+              <div class="mt-auto pt-4 border-t border-surface-container/50">
+                <button
+                  class="w-full bg-surface bg-white border border-primary text-primary font-semibold text-xs rounded-full py-2.5 flex justify-center items-center gap-2 hover:bg-secondary-container hover:text-primary transition-colors btn-hover-effect btn-order-whatsapp"
+                  data-item="Mango Juice">
+                  <span class="material-symbols-outlined text-base">forum</span>
+                  Order via WhatsApp
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State Search Message -->
+        <div id="menu-empty-state" class="hidden text-center py-12">
+          <span class="material-symbols-outlined text-5xl text-outline/50 mb-2">coffee_maker</span>
+          <h4 class="font-semibold text-lg text-on-surface">No Items Found</h4>
+          <p class="text-xs text-on-surface-variant">Try refining your search terms or selecting another category.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ABOUT VIEW ==================== -->
+    <div id="view-about" class="page-view">
+      <!-- Our Story Section -->
+      <section class="max-w-container-max mx-auto px-gutter py-12 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="flex flex-col gap-6 scroll-fade-in">
+            <h1 class="text-3xl md:text-5xl font-bold text-primary">Our Story</h1>
+            <p class="text-base text-on-surface-variant font-light leading-relaxed">
+              Born from a desire to create a true "third space" in the heart of Lahore, Matcha & Co is more than just a
+              cafe. It is a sanctuary for urban professionals, creatives, and anyone seeking a moment of serene clarity
+              amidst the city's busy hum.
+            </p>
+            <p class="text-sm text-on-surface-variant font-light leading-relaxed">
+              We believe in quality over quantity. Every cup of our specialty coffee and authentic stone-ground matcha
+              is prepared with meticulous care, honoring the organic origins of our ingredients. Our minimalist space,
+              infused with natural light and grounding elements, is designed to give you a breath of fresh air.
+            </p>
+          </div>
+          <div
+            class="relative w-full aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden shadow-sm image-zoom-container scroll-fade-in">
+            <img alt="Cafe Interior Atmosphere" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8yLLcvTHoyhNTPw-1T3D3JwRpXb3xJUO6gnEPJ6BSKdgVgCqfjZ1mwrh_r-UYWCUkMgvA4bRfjG8p65juyUjFgwdAaQtWToiFb66y2MAGCIDRQWG5e-ZEbGOJGU71EZ1IgPsI1tOH48pu2_hOIuAnEXtjgffNpkZuQCEYZ0o5CmianFDwn42mt0IRIUeuf76FfGL-6QYQbOXJn3No_cG9yLJZkEM2B7wgSoo3bUqGN3CSFDLSqDmkqoU-kwaZsM5E6laeCP28aVQ">
+          </div>
+        </div>
+      </section>
+
+      <!-- Values Section -->
+      <section class="bg-surface-container-low py-16 mt-8">
+        <div class="max-w-container-max mx-auto px-gutter w-full">
+          <h2 class="text-2xl md:text-3xl font-bold text-center text-primary mb-12 scroll-fade-in">Our Core Values</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Value 1 -->
+            <div
+              class="bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_10px_30px_rgba(74,124,89,0.02)] hover-lift scroll-fade-in">
+              <span class="material-symbols-outlined text-5xl text-primary mb-4"
+                style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+              <h3 class="font-bold text-lg text-on-surface mb-2">Quality</h3>
+              <p class="text-xs text-on-surface-variant leading-relaxed">
+                Uncompromising standards in every bean we source and every single cup we pour. We serve only the finest
+                ceremonial grains.
+              </p>
+            </div>
+            <!-- Value 2 -->
+            <div
+              class="bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_10px_30px_rgba(74,124,89,0.02)] hover-lift scroll-fade-in">
+              <span class="material-symbols-outlined text-5xl text-primary mb-4"
+                style="font-variation-settings: 'FILL' 1;">eco</span>
+              <h3 class="font-bold text-lg text-on-surface mb-2">Sustainability</h3>
+              <p class="text-xs text-on-surface-variant leading-relaxed">
+                Grounded in deep respect for nature. We partner with ethical farms in Kyoto and Ethiopia, utilizing
+                eco-friendly, green packaging.
+              </p>
+            </div>
+            <!-- Value 3 -->
+            <div
+              class="bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center text-center shadow-[0_10px_30px_rgba(74,124,89,0.02)] hover-lift scroll-fade-in">
+              <span class="material-symbols-outlined text-5xl text-primary mb-4"
+                style="font-variation-settings: 'FILL' 1;">groups</span>
+              <h3 class="font-bold text-lg text-on-surface mb-2">Community</h3>
+              <p class="text-xs text-on-surface-variant leading-relaxed">
+                Fostering an inclusive, warm space where connections are forged, conversations happen, and creative
+                minds flourish.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team Section -->
+      <section class="max-w-container-max mx-auto px-gutter w-full py-16 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-center text-primary mb-12 scroll-fade-in">Meet the Team</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Team Member 1 -->
+          <div class="flex flex-col group scroll-fade-in">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 shadow-sm image-zoom-container">
+              <img alt="Ayesha Malik - Head Roaster" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8K929VUEg5oqDCt_ftw89tqg0tg-EFgfvF1BPWPQkv8llA0VX36DfNJvQ94GKDb7rKF0qdBoQDwn9mddESBdS1422L_vC9pJd21OTzQYpe69Tu2afiPi_sxfQEtYiLwfCGxsal4UB4TbIWF2bXaGBsHovE6E-QKTm0Mam2QspyDB4bXP5OZ4I4SmzCPvQ9O4mcybefdQUxheZezcd5ga7flcLjrf5w4tdc6k7d5s5SM3kd7d6Lq9vMMAhi0rWa8wm9hyBbYm6-3s">
+            </div>
+            <div class="text-center">
+              <h3 class="font-bold text-lg text-on-surface">Ayesha Malik</h3>
+              <p class="text-xs font-semibold text-primary mt-1">Head Roaster</p>
+            </div>
+          </div>
+          <!-- Team Member 2 -->
+          <div class="flex flex-col group scroll-fade-in">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 shadow-sm image-zoom-container">
+              <img alt="Zain Ahmed - Lead Barista" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlmKL5tVhVsk0phYXNqjJrS728cfN1b746WYwWJIwsKtdJYnE5Mch62L7pLD6w-2HGlMXzYeBlKmOHLycoBAzR-G9cefJWafwMPmVyuuDhfYp1Zs4MjC1NBeiM6dgir4vdRZ3uMFS6IcukPMO0UD82KOoEurP-kcCmAMOon8fFpdiOLKzNvUZUFR3KuH46sgXkQBHRyBBREJQkaGzpOkEY9ljj7T1AmbqMcj54H8CRHlIZXKR8jVzhcQvR1HScethyVUQkyl1YnNQ">
+            </div>
+            <div class="text-center">
+              <h3 class="font-bold text-lg text-on-surface">Zain Ahmed</h3>
+              <p class="text-xs font-semibold text-primary mt-1">Lead Barista</p>
+            </div>
+          </div>
+          <!-- Team Member 3 -->
+          <div class="flex flex-col group scroll-fade-in">
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 shadow-sm image-zoom-container">
+              <img alt="Fatima Tariq - Operations Manager" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp08H3SNjZP8arV4XEuEDh3i4BMjBPEvID1Ipyrn0UodGbOXZqE9sBHgPtU4OhlLI1HDcjaBT37gLkqrIuMBWjZwgQm-a4T15eG-2eY9hlJMXDGFbVLBfuLry-07R1Fp3IaUp6w0b1j6hi7bO_MQWRchk5U9HeysU-p8X9TyowD3G_PC23MdE4zV0i92ubf6Hin_sTuGvjkTGoTnMvm1aZSuOJvEAlh6exhgvnrFAibTo6A6b45wUTojlDNFGwS1T8IXubsiu5hSg">
+            </div>
+            <div class="text-center">
+              <h3 class="font-bold text-lg text-on-surface">Fatima Tariq</h3>
+              <p class="text-xs font-semibold text-primary mt-1">Operations Manager</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== GALLERY VIEW ==================== -->
+    <div id="view-gallery" class="page-view">
+      <!-- Gallery Header -->
+      <section class="text-center px-gutter py-12 max-w-container-max mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold text-primary mb-3">Our Moments</h1>
+        <p class="text-sm md:text-base text-on-surface-variant max-w-2xl mx-auto font-light leading-relaxed">
+          A visual story of natural lighting, stone textures, and crafted organic brews. Welcome to our লাহোরে physical
+          sanctuary.
+        </p>
+      </section>
+
+      <!-- Masonry Gallery Grid -->
+      <section class="max-w-container-max mx-auto px-gutter pb-20">
+        <div class="masonry-grid">
+          <!-- Item 1 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Matcha Latte Art Close Up" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuACnCOcYq8jQUChRqmOSgO7GguTpadAvRrL721OpR5sqNsj-P6NVig5iDDMJTBiOpg7gYxXL1wtVCqvTfbFiBztmdGB3rvjuHcZhMfjknGwbHdVwjUGnSjfGS_cr5ayHmG6vQ3krJjgTJqDHTJ8AiOIFLjLS35KWVjqH2EjKNXRo9QdAoQiV-ZA1qqj1LBMhernYlG-VHNnNmuWvAnKU20oAqLHHS7UeBMB0GEUsZNyj6HZB0AUhep-4yhJgWh41LrsjlAwvuYFWm4">
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Minimalist Cafe Interior Layout" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCImctn4tj_SpMVu_rDOu4d9HnCjM-0Oi51VUkorcmwJZVcwed_6PT444F8rF67Z2mZtTFPRYeHNAztwFhyzu7OY3hAi08ZNlUidSiXedz6ssrlcq7VR6WoqVdQRjwcj36crCxN5iI-MugcMVYTgZOteYAsC82CdxrcJvTiV3AMVc6YZERrqVgM1Mk-gSn6xmAuYGX3z2YQT6YxuKQmMIcVBm0iBIsb7Jm4P0PmKYaNuUnmqPcrNM7PSB2zbFp02skIzJMrSqNi12I">
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Premium Dark Roasted Beans" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt_UVdSj7SURuK3ixhFs7zf_lTuJDMUbecsMAjwYT_5O7zBul8d06hN8_rY6ojaMzKDSfLEnK3yP4DfGcGJE9kkaupkeK5SIJWgqJY8ZWh7tgSTafvhIG5ws3A6liMlE2-6a_Kw5LslhjCVZVJJXI-lypFMdJVpzmXTz6tje3ZVtQNI6RAYCtwHOL8JkZT0AEYIyUswPmjbZU_TSAt1dDTzOboDNonvVB4VrmlhOpNnThisxVkVH9uhlwvDKKwsWWmcV25TJj7srM">
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Barista Pour Over Extraction" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCu2hsJTVBbvq2jjYlao7d12Xo4cgvpPUCxTtlR6BtJIvNt0CzPowoCrnrfCYxTSMEwGodmAUoQrFvySpsP643gwSTYuiXc_e0Jf3t1GcxxqtN0GRAY6M-DLhbKfqhnn2kou-oHtPHl9OiL5YCVAGEjQ0zwok57nl1kSJyYxbbH0nEuXbjhNztoFeW1Q-lUOmcKcs-pO0_bKqQFkPOe6nvxcNX32fe_rudsCNDPvGYoW5UyysTosTneHEi74NgLEdGofrHUZrpugw">
+            </div>
+          </div>
+          <!-- Item 5 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="French Pastries Plate" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARRCNppcwRtwzYiyU86_wcZV6TjjZUozcQwLs3dC5U_0M4Nvd7IBYpdXekanlorZj7wTc-1eqU-DjXvd9Yi7fcg2ONhm4yMrOBryN-WbRNlE6tzgnc20kxHoqVgDSvQmTwhaqYV0tK0fM8UZ3XQgHFt3MXag5k-QUHFWkwSHA7nFd_B7eyQ36E7iRFeFY9k6XpFN-FzyMjKgsg-CJgn1zbUMmMN8k8l_-weuPkzkozwI_B2CVyrwmaKJGnfVFUQsWPIGOEpbRJsEI">
+            </div>
+          </div>
+          <!-- Item 6 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Warm Coffee Ceramic Mug" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2ejdmt1v3p97loXaGKSpCII-LgvUuvh-8hK1tnewlm199uvU6uQLzCFO1BBKjrCjodIaVGBUvt9QDzT-fDiWglBSDjS_0KQqdP-6nsr30V70OCXZVJkipEzPu-ZudSsNPvXOt6ywlLC-dXueLvgr0ksOO_8lHE5U7EWSjPdUsfaUbPtztixcnrF7hMwulLD87OFVXDMO_DzyipDflsftX8Q_l6mclhFIn9OOmm-mLCVwD1pKO1dTJarlY7IDnaR8VgYZmxdc3FWc">
+            </div>
+          </div>
+          <!-- Item 7 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Matcha Powder Whisk Setup" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFBvVfMJzi-RnSZpQ61hCKhdbu346rUmops_TGNcZj9WJm1aUDYrdYgdRqsJDMFwEKY6hG3MGCOe36AU5YdvikGk-SCROuazdL0YMX7PdyLFPlE8hf4jJaTyUWvwRw09CKDSFZuqv4hfUPlT_75CsBfE8s2GKtqmCWYGbI7rZS6Enj-f5sWDa5EErQUoKaOS6WJMXkIS9YrqQAgfJIf5CANgya7AJYHm4m-ylQfKYORaNXnRm4FFbTL0APir4yf_KISYpB89Q6HOM">
+            </div>
+          </div>
+          <!-- Item 8 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Timber Cafe Facade" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA90HkzJhU0r1X8BVLVuzYFpBW-GCZXdFjFw20Ins-aW-cWlL9v9vGumgocyTvE1qDQR35qtq21-VnsM2hP1D_p0AQdTSma2AO4OhFP-60w8ix0bMyK3pgCE3nEydFfFpRyccfCTXw6hkRbOaXY_v7r-AT7O_NENYn3EEEclcDxiMq_7TQ6WuqZNBq304doGMBQOPEVjn9MrCLGM16krUZ07Var4nARlDa0HoMwj653t_KPtKunKXtJWkfDHCrU3fgcm_1AYWy9RN8">
+            </div>
+          </div>
+          <!-- Item 9 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Chilled Glass Iced Drink" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFF52widhp_ftVMCICZi9x1kOSQDjbpxOMgV2N_AINMyUUpth47gyFCtspX5gQDmRKfnG2Nlzxem4Uhw4FnBbcLYtqvaoyaBSyVbjkz9y7plU0vduthXxM3bVqx60xYlVyyB6HSbCKlFD7NIdxkVRS77LnUtu5KjG8wt97ljeplIh3f5l2N4w59pHP_UdfwHZaJn8iQKVKmblBkpjwEQ0Aj12sEO-vFoD_t7eE6GO-fK_VbVdVTM4PLfX_3nnVpO_eSsgQ8I7s6Rs">
+            </div>
+          </div>
+          <!-- Item 10 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Barista working on Coffee Machine" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOgVi2p3JplxhHr8uspKT6Py6PAx5giBaRRrDRzNutAjxb44EAvbePKqT90Nh3OgzRQC56mvJTzltwB5HVBvs5Aw4o9B1oYyfB-S0jb0ve70S3xqbre7vdC_jQUT_Sf_0hGQC9_roUAWCdR9jS3hZHKXTLrtCzhk29CbicJHgdUUtraiMwMsaLXfV3kjHX7qSAu2NxLHtRFyLN9qn3zt4J8yt1txH40KX8hfOxRIDp8EJHaQuVMuEpF6dkdrnhZKOIB6D4N7Rs9m8">
+            </div>
+          </div>
+          <!-- Item 11 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="Artisanal Avocado Toast Plate" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl-B-NWB5IIjxILR5sEHi8WK0JAotlo8iLEovzhRmZCBTd_pGTSolL8wZ8-o33iGTzus-Snl5pmfa0PDe9SLOtdftw5w5Q0zNCL9igI5-yaIVZP8TQQPNYMxdniDksqrPAsVYZCEIgeF8On7lQMJDOsvdR3xx3Ie0oWeHbnQYTcHK_fnRdpE7obmS8wjAJwkjiw3sMCHWqQ5cVx2YW9X-rFEynxHHg6KnAh9cYD9OwqAd7LVTtWoZyFgzx9WV9emIOm6kYL8t_tTI">
+            </div>
+          </div>
+          <!-- Item 12 -->
+          <div class="masonry-item scroll-fade-in">
+            <div class="image-zoom-container bg-surface-container shadow-sm hover-lift">
+              <img alt="People chatting in Sunlit Cafe" class="w-full h-auto block"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGZsjDqVxT0P1bUZthJtF2NgUX_FSoNsgrtqOUXC8uGZ8jYyuQFek16qYcHTXyoSAg6Yw-ZxnKR4F-YJzVxz7JqIMI8nIPiG4sA8SrhU8fd3x0ZkUx21R7PmaEv-VKWrQnbXVAdpo_PvjY8HvsjJ8_jopUfOzTs_Ul8Ajfdo8KZzOkky2l7KwwrCe8Ih-JTGUVN7b3zmCjmmX2tr8lB0Rl7k97Rvycadeepx6AwI_OmhPu4uWBYkgb9TJze1L5-Kird_FDpGLKIZ0">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== RESERVATIONS VIEW ==================== -->
+    <div id="view-reservations" class="page-view">
+      <section class="max-w-container-max mx-auto px-gutter py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+          <!-- Left side aesthetic image -->
+          <div
+            class="hidden lg:block lg:col-span-5 rounded-2xl overflow-hidden shadow-sm relative group scroll-fade-in">
+            <img alt="Warm Cafe Table Light"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuClUiBbfo6QVXjUBfoSvpJ6o3Wv8zu8b7ZAfPnAGyy90VlaR5fnXURadv-EGbH2P09XU1DEh8j4ZBiE4jTqA7VA9pNg0rmnFMqF_tJMUj6YJ0tjYxOJbU68y8EXy6AGo-Iv8s-mmE0_YWgn1UqPMUhiwrGtEMK96flChl2O4bUINWysrkos3f_qgxij9jbsvKBWIFJr7WsYbdU_kzI6HYfJZL-JF35Q18gT9dMLJcYcq5XBO2hgQ89VVEeqSTfmmqWtTGEFdExvxZk">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/25 to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Right side reservation form -->
+          <div class="col-span-1 lg:col-span-7 flex flex-col justify-center scroll-fade-in">
+            <div class="mb-8">
+              <h1 class="text-3xl md:text-4xl font-bold text-primary mb-3">Reserve Your Table</h1>
+              <p class="text-sm md:text-base text-on-surface-variant font-light leading-relaxed">
+                Secure a corner of calm. Make a booking to experience our specialty pours and serene aesthetic.
+              </p>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-2xl shadow-sm p-6 md:p-8 hover-lift">
+              <!-- Formspree Endpoint Form -->
+              <form action="https://formspree.io/f/mqaeoooe" method="POST" id="reservation-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-on-surface" for="res-name">Full
+                      Name</label>
+                    <input
+                      class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm placeholder:text-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none"
+                      id="res-name" name="name" placeholder="Ali Raza" type="text" required>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-on-surface" for="res-phone">Phone
+                      Number</label>
+                    <input
+                      class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm placeholder:text-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none"
+                      id="res-phone" name="phone" placeholder="+92 300 1234567" type="tel" required>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-on-surface"
+                      for="res-date">Date</label>
+                    <input
+                      class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none"
+                      id="res-date" name="date" type="date" required>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-on-surface"
+                      for="res-time">Time</label>
+                    <input
+                      class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none"
+                      id="res-time" name="time" type="time" required>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-on-surface"
+                      for="res-guests">Guests</label>
+                    <div class="relative">
+                      <select
+                        class="w-full bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none appearance-none cursor-pointer"
+                        id="res-guests" name="guests" required>
+                        <option value="1">1 Person</option>
+                        <option selected value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5+ People</option>
+                      </select>
+                      <span
+                        class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none select-none">expand_more</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label class="text-xs font-semibold uppercase tracking-wider text-on-surface"
+                    for="res-requests">Special Requests <span
+                      class="text-outline-variant font-normal lowercase">(optional)</span></label>
+                  <textarea
+                    class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm placeholder:text-outline-variant focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none resize-none"
+                    id="res-requests" name="requests" placeholder="Dietary restrictions or seating preferences..."
+                    rows="3"></textarea>
+                </div>
+
+                <div>
+                  <button
+                    class="w-full sm:w-auto bg-primary text-white font-semibold text-xs px-8 py-3 rounded-full hover:bg-opacity-95 flex items-center justify-center gap-2 btn-hover-effect shadow-sm"
+                    type="submit">
+                    Reserve Now
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
+              </form>
+              <div id="reservation-success"
+                class="hidden text-center py-6 text-primary flex flex-col items-center gap-2">
+                <span class="material-symbols-outlined text-4xl">check_circle</span>
+                <h3 class="font-bold text-lg">Reservation Request Sent!</h3>
+                <p class="text-xs text-on-surface-variant">We have received your request and will confirm via SMS/Call
+                  shortly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CONTACT VIEW ==================== -->
+    <div id="view-contact" class="page-view">
+      <section class="max-w-container-max mx-auto px-gutter py-12">
+        <div class="text-center max-w-2xl mx-auto mb-16 scroll-fade-in">
+          <h1 class="text-4xl md:text-5xl font-bold text-primary mb-3">Say Hello</h1>
+          <p class="text-sm md:text-base text-on-surface-variant font-light leading-relaxed">
+            We'd love to connect. Whether you're seeking a quiet workspace corner, want details on our single-origin
+            roasts, or have catering inquiries.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+          <!-- Left Column Info Bento Grid -->
+          <div class="lg:col-span-5 flex flex-col gap-6 scroll-fade-in">
+            <!-- Address Card -->
+            <div
+              class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_10px_30px_rgba(74,124,89,0.02)] flex items-start gap-4 hover-lift">
+              <div
+                class="bg-secondary-container text-primary p-3 rounded-full flex-shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined">location_on</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-primary mb-1">Visit Us</h3>
+                <p class="text-xs leading-relaxed text-on-surface-variant">Gulberg III,<br>Lahore, Pakistan</p>
+              </div>
+            </div>
+
+            <!-- WhatsApp Connect Card -->
+            <div
+              class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_10px_30px_rgba(74,124,89,0.02)] flex items-start gap-4 hover-lift">
+              <div
+                class="bg-secondary-container text-primary p-3 rounded-full flex-shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined">chat_bubble</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-primary mb-1">WhatsApp Connect</h3>
+                <p class="text-xs text-on-surface-variant mb-3 leading-relaxed">Instantly reach our customer service
+                  desk.</p>
+                <a class="text-xs font-bold text-primary hover:text-opacity-80 inline-flex items-center gap-1.5"
+                  href="https://wa.me/923001234567" target="_blank" rel="noopener">
+                  +92 300 1234567
+                  <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Opening Hours Card -->
+            <div
+              class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0_10px_30px_rgba(74,124,89,0.02)] flex items-start gap-4 hover-lift">
+              <div
+                class="bg-secondary-container text-primary p-3 rounded-full flex-shrink-0 flex items-center justify-center">
+                <span class="material-symbols-outlined">schedule</span>
+              </div>
+              <div class="w-full">
+                <h3 class="font-bold text-lg text-primary mb-3">Opening Hours</h3>
+                <div class="text-xs text-on-surface-variant flex flex-col gap-2">
+                  <div class="flex justify-between border-b border-surface-container/60 pb-2">
+                    <span>Monday - Friday</span>
+                    <span class="font-bold text-primary">8:00 AM - 10:00 PM</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Saturday - Sunday</span>
+                    <span class="font-bold text-primary">9:00 AM - 11:00 PM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column Contact Form -->
+          <div
+            class="lg:col-span-7 bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm hover-lift relative overflow-hidden scroll-fade-in">
+            <div
+              class="absolute top-0 right-0 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/4">
+            </div>
+            <h2 class="text-2xl font-bold text-primary mb-6 relative z-10">Drop a Message</h2>
+
+            <!-- Formspree Endpoint Form -->
+            <form action="https://formspree.io/f/mqaeoooe" method="POST" id="contact-form"
+              class="flex flex-col gap-5 relative z-10">
+              <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
+                  for="con-name">Full Name</label>
+                <input
+                  class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none placeholder:text-outline-variant/60"
+                  id="con-name" name="name" placeholder="Ayesha Ahmed" type="text" required>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
+                  for="con-email">Email Address</label>
+                <input
+                  class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none placeholder:text-outline-variant/60"
+                  id="con-email" name="email" placeholder="ayesha@example.com" type="email" required>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
+                  for="con-message">Your Message</label>
+                <textarea
+                  class="bg-background border border-secondary-container rounded-lg px-4 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-secondary-container transition-all outline-none resize-none placeholder:text-outline-variant/60"
+                  id="con-message" name="message" placeholder="How can we serve you today?" rows="4"
+                  required></textarea>
+              </div>
+
+              <button
+                class="bg-primary text-white font-bold text-xs px-8 py-3.5 rounded-full hover:bg-opacity-95 transition-colors duration-300 mt-2 flex items-center justify-center gap-2 self-start btn-hover-effect shadow-sm"
+                type="submit">
+                Send Message
+                <span class="material-symbols-outlined text-sm">send</span>
+              </button>
+            </form>
+            <div id="contact-success" class="hidden text-center py-12 text-primary flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-4xl">check_circle</span>
+              <h3 class="font-bold text-lg">Message Sent Successfully!</h3>
+              <p class="text-xs text-on-surface-variant">We'll review your feedback and get back to you shortly.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Styled Map Placeholder -->
+        <div
+          class="mt-16 w-full h-[400px] rounded-2xl overflow-hidden shadow-sm bg-surface-container relative group scroll-fade-in">
+          <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHys8Aa3kkQ4uzCbttGoa4afx2J4JGmWl44Irlos9cIICdcXIVKMi1Ol0MH60hsoX2HfMdYMuE8ACB50rdocjD8VwUXwaF-l1BJMLwDSn98uc2VPOYZsVmKKMpxwmgW0d3E8C0Im0OKN5dWdpiCyl6frhkHcK3sftJwaPU0zEt6xuekG8DvZX2-tf8xNkFhk0OBcJWBzq1XG0kvLTw_xY_AW4St6nmV_myuYQajJToHq_y0MIAD0ri9ZIZcAEVJWzjLtlOueNew7Q');">
+          </div>
+          <div class="absolute inset-0 bg-black/10 flex items-center justify-center pointer-events-none">
+            <div
+              class="bg-surface-container-lowest/90 backdrop-blur-sm px-6 py-3 rounded-full shadow-md flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary"
+                style="font-variation-settings: 'FILL' 1;">pin_drop</span>
+              <span class="text-xs text-primary font-bold">Gulberg III, Lahore</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="bg-surface border-t border-surface-container/60 mt-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 px-gutter py-12 max-w-container-max mx-auto">
+      <!-- Info Column -->
+      <div class="flex flex-col gap-3">
+        <a class="font-bold text-lg text-primary tracking-wider" href="#home">Matcha & Co </a>
+        <p class="text-xs text-on-surface-variant leading-relaxed max-w-xs">
+          A premium third space for slow-poured specialty roasts, ceremonial grade Kyoto matcha, and community
+          connection.
+        </p>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="flex flex-col gap-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-primary">Explore</h4>
+        <nav class="flex flex-col gap-2">
+          <a class="text-xs text-on-surface-variant hover:text-primary transition-all w-fit" href="#home">Home</a>
+          <a class="text-xs text-on-surface-variant hover:text-primary transition-all w-fit" href="#menu">Menu</a>
+          <a class="text-xs text-on-surface-variant hover:text-primary transition-all w-fit" href="#about">About</a>
+        </nav>
+      </div>
+
+      <!-- Contact Info Column -->
+      <div class="flex flex-col gap-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-primary">Connect</h4>
+        <nav class="flex flex-col gap-2">
+          <a class="text-xs text-on-surface-variant hover:text-primary transition-all w-fit" href="#gallery">Gallery</a>
+          <a class="text-xs text-on-surface-variant hover:text-primary transition-all w-fit" href="#contact">Contact</a>
+          <a class="text-xs text-on-surface-variant hover:text-primary transition-all w-fit"
+            href="#reservations">Reservations</a>
+        </nav>
+      </div>
+
+      <!-- Visit Us Column -->
+      <div class="flex flex-col justify-between">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-primary mb-2">Visit Us</h4>
+          <p class="text-xs text-on-surface-variant leading-relaxed">Gulberg III, Lahore, Pakistan</p>
+        </div>
+        <div class="text-[10px] text-on-surface-variant/70 mt-6 pt-4 border-t border-surface-container/40">
+          © 2026 Matcha & Co . Crafted with care in Lahore.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application JS Code -->
+  <script src="app.js"></script>
+</body>
+
+</html>
